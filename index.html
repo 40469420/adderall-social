@@ -50,6 +50,7 @@ main{position:relative;min-height:100svh;display:flex;flex-direction:column;padd
 .site-columns>nav{grid-area:socials}
 .spotify-panel{grid-area:spotify}
 .guestbook-panel{grid-area:guestbook}
+.guestbook-link{display:grid;place-items:center;min-height:100px;color:#eee;border:1px solid #3d3d42;border-radius:14px;background:#151518}
 .site-columns iframe{display:block;width:100%;height:420px;border:1px solid #3d3d42;border-radius:14px;background:#151518}
 @media(min-width:1050px){
   main{width:min(100% - 64px,1220px)}
@@ -84,10 +85,12 @@ main{position:relative;min-height:100svh;display:flex;flex-direction:column;padd
 <a class="link" href="https://github.com/40469420/" target="_blank" rel="noopener noreferrer" aria-label="40469420 on GitHub (opens in a new tab)"><span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18c-4 1-4-2-6-2m12 5v-3.5c0-1 .1-1.4-.5-2 3-.3 6-1.5 6-6A4.7 4.7 0 0 0 19 6c.2-.6.3-1.7-.2-3 0 0-1.2 0-3.8 1.5a13 13 0 0 0-6 0C6.4 3 5.2 3 5.2 3c-.5 1.3-.4 2.4-.2 3a4.7 4.7 0 0 0-1.5 3.5c0 4.5 3 5.7 6 6-.6.6-.5 1-.5 2V21" style="fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round"/></svg></span><span class="details"><span class="name">GitHub</span><span class="handle">40469420</span></span></a>
 </div></nav>
 <section class="spotify-panel" aria-label="Spotify playlist"><iframe src="https://open.spotify.com/embed/playlist/6T7NhvS8Mvsv0dz92E3vsI?theme=0" title="Machixo’s Spotify playlist" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe></section>
-<section class="guestbook-panel" aria-label="Guestbook"><iframe src="guestbook.php" title="Machixo guestbook" loading="lazy"></iframe></section></div><footer class="footer"><span>Machixo</span></footer>
+<section class="guestbook-panel" aria-label="Guestbook"><a class="guestbook-link" href="https://adderall.pro/guestbook.php" target="_blank" rel="noopener noreferrer">Open the live guestbook ↗</a><template id="guestbook-frame"><iframe src="guestbook.php" title="Machixo guestbook" loading="lazy"></iframe></template></section></div><footer class="footer"><span>Machixo</span></footer>
 </main>
 <script>
 (() => {
+  if (location.hostname === '40469420.github.io') return;
+  document.querySelector('.guestbook-link').replaceWith(document.getElementById('guestbook-frame').content);
   const button = document.querySelector('.latest-video');
   if (!button || !/^https?:$/.test(location.protocol)) return;
   let busy = false;
@@ -111,7 +114,7 @@ main{position:relative;min-height:100svh;display:flex;flex-direction:column;padd
 </script>
 <script>
 (() => {
-  if (!/^https?:$/.test(location.protocol)) return;
+  if (location.hostname === '40469420.github.io' || !/^https?:$/.test(location.protocol)) return;
   const badges = document.querySelectorAll('[data-live]');
   let pending = false;
   async function refreshLive() {
@@ -143,7 +146,7 @@ main{position:relative;min-height:100svh;display:flex;flex-direction:column;padd
 </style>
 <script>
 (() => {
-  if (!/^https?:$/.test(location.protocol)) return;
+  if (location.hostname === '40469420.github.io' || !/^https?:$/.test(location.protocol)) return;
   const card = document.getElementById('steam-playing');
   const game = card.querySelector('strong');
   const hours = card.querySelector('small');
@@ -173,6 +176,7 @@ main{position:relative;min-height:100svh;display:flex;flex-direction:column;padd
 </script>
 </body>
 </html>
+
 
 
 
